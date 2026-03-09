@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 QUANTUM PUZZLE VAULT 🔐</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0a0a0a;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #00ff00;
+        }
+        .container {
+            max-width: 800px;
+            width: 90%;
+            border: 3px solid #ff0000;
+            padding: 30px 20px;
+            background: #1a1a1a;
+            box-shadow: 0 0 30px rgba(255,0,0,0.3);
+            position: relative;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px dashed #ff0000;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        .header h1 {
+            color: #ff0000;
+            text-shadow: 0 0 10px red;
+            font-size: 2.5rem;
+            letter-spacing: 3px;
+        }
+        .header p {
+            color: #888;
+            margin-top: 5px;
+        }
+        .puzzle-box {
+            background: #000;
+            border: 1px solid #ff0000;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .cipher {
+            font-size: 2rem;
+            font-weight: bold;
+            word-break: break-word;
+            color: #ff4444;
+            text-shadow: 0 0 5px #ff0000;
+            background: #111;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ff0000;
+        }
+        .hint {
+            color: #ffaa00;
+            font-style: italic;
+            margin: 15px 0;
+            font-size: 1.2rem;
+        }
+        .input-area {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        input {
+            background: #111;
+            border: 2px solid #ff0000;
+            padding: 15px;
+            font-size: 1.2rem;
+            color: #00ff00;
+            font-family: inherit;
+            outline: none;
+            transition: 0.3s;
+        }
+        input:focus {
+            border-color: #00ff00;
+            box-shadow: 0 0 15px #00ff00;
+        }
+        button {
+            background: #ff0000;
+            color: #000;
+            border: none;
+            padding: 15px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        button:hover {
+            background: #cc0000;
+            box-shadow: 0 0 20px #ff0000;
+            color: #fff;
+        }
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px solid #00ff00;
+            background: #0a1a0a;
+            color: #00ff00;
+            font-size: 1.8rem;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #555;
+            font-size: 0.9rem;
+            border-top: 1px solid #333;
+            padding-top: 15px;
+        }
+        .footer span {
+            color: #ff0000;
+        }
+        .glitch {
+            animation: glitch 1s infinite;
+        }
+        @keyframes glitch {
+            0% { text-shadow: 2px 0 red, -2px 0 blue; }
+            20% { text-shadow: -2px 0 red, 2px 0 blue; }
+            40% { text-shadow: 2px 0 blue, -2px 0 red; }
+            60% { text-shadow: -2px 0 blue, 2px 0 red; }
+            80% { text-shadow: 2px 0 red, -2px 0 blue; }
+            100% { text-shadow: -2px 0 blue, 2px 0 red; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="glitch">⚡ JUDZZ CRYPTEX ⚡</h1>
+            <p>— break the code, claim the reward —</p>
+        </div>
+
+        <div class="puzzle-box">
+            <div class="cipher" id="cipherText">FRYNZNG YNATFHAH PUNG WHQM QNA FF</div>
+            <div class="hint">🔍 petunjuk: ROT13 (geser 13 huruf)</div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="answerInput" placeholder="masukkan jawaban di sini..." autocomplete="off">
+            <button id="checkBtn">🔓 BUKA RAHASIA</button>
+        </div>
+
+        <div class="result" id="resultBox">
+            🎉 SELAMAT LANGSUNG CHAT JUDZ DAN SS 🎉
+        </div>
+
+        <div class="footer">
+            <span>© IR MODS • QUANTUM V13.0</span> | teka-teki untuk para peretas sejati
+        </div>
+    </div>
+
+    <script>
+        const cipher = "FRYNZNG YNATFHAH PUNG WHQM QNA FF";
+        const correctAnswer = "SELAMAT LANGSUNG CHAT JUDZ DAN SS";
+
+        function normalize(str) {
+            return str.trim().toUpperCase().replace(/\s+/g, ' ');
+        }
+
+        document.getElementById('checkBtn').addEventListener('click', function() {
+            const userInput = document.getElementById('answerInput').value;
+            const normalizedInput = normalize(userInput);
+            const normalizedCorrect = normalize(correctAnswer);
+
+            if (normalizedInput === normalizedCorrect) {
+                document.getElementById('resultBox').style.display = 'block';
+                document.getElementById('cipherText').style.color = '#00ff00';
+                // tambah efek
+                document.body.style.background = '#0a1a0a';
+            } else {
+                alert('❌ KODE SALAH! coba lagi, goblok!');
+                document.getElementById('answerInput').value = '';
+                document.getElementById('answerInput').focus();
+            }
+        });
+
+        // enter key
+        document.getElementById('answerInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('checkBtn').click();
+            }
+        });
+    </script>
+</body>
+</html>
